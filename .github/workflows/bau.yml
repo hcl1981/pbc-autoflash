@@ -1,0 +1,62 @@
+name: Bau
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-serial python3-tk
+      - run: /usr/bin/python3 tests/test_ablauf.py
+      - run: /usr/bin/python3 tests/test_dateifenster.py
+  windows:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pyserial pyinstaller pillow
+      - run: python tests/test_windows.py
+      - name: Firmwares einbetten
+        run: python autoflash.py --einbetten
+        env:
+          AUTOFLASH_TOKEN: ${{ github.token }}
+      - name: exe bauen
+        run: python -m PyInstaller --onefile --windowed --name autoflash --distpath dist --workpath build --specpath build dist/autoflash.py
+      - name: exe starten und ansehen
+        shell: python
+        run: |
+          import subprocess, time
+          from PIL import ImageGrab
+          p = subprocess.Popen(['dist/autoflash.exe', '--offline'])
+          time.sleep(15)
+          ImageGrab.grab().save('dist/fenster.png')
+          assert p.poll() is None, 'beendet mit %s' % p.returncode
+          subprocess.run(['taskkill', '/F', '/T', '/PID', str(p.pid)])
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autoflash
+          path: dist/
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: autoflash
+          path: dist
+      - run: gh release create "$GITHUB_REF_NAME" dist/autoflash.exe dist/autoflash.py --verify-tag --title "PBC+ Autoflash ${GITHUB_REF_NAME#v}" --notes-file .github/release.md
+        env:
+          GH_TOKEN: ${{ github.token }}
