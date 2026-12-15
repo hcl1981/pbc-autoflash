@@ -8,15 +8,23 @@ zurücksetzen: Klassensätze, Auslieferung, Verleih. Für Windows und Linux.
 
 ## Starten
 
-Gebraucht werden Python 3 und das Paket `pyserial`:
+**Windows:** `autoflash.exe` von den
+[Releases](https://github.com/hcl1981/pbc-autoflash/releases/latest) laden und starten, sonst
+wird nichts gebraucht. Die Datei ist nicht signiert, deshalb warnt Windows beim ersten Start:
+„Weitere Informationen“, dann „Trotzdem ausführen“.
+
+**Linux** (oder Windows mit Python): `autoflash.py` von derselben Seite, dazu Python 3, Tk und
+`pyserial`:
 
 ```
-pip install pyserial
+sudo apt install python3-tk python3-serial
 python3 autoflash.py
 ```
 
-Unter Linux gehört Tk dazu (`sudo apt install python3-tk`), unter Windows ist es bei Python
-dabei. Firmware wählen, **Aktivieren** drücken, Geräte anstecken. Solange der Schalter an ist,
+Werks-Firmware, Schul-Firmware und Flash-Nuke sind in beiden Dateien enthalten und gehen auch
+ohne Netz.
+
+Firmware wählen, **Aktivieren** drücken, Geräte anstecken. Solange der Schalter an ist,
 wird **jedes** angesteckte Gerät überschrieben.
 
 ## Was mit welchem Gerät passiert
@@ -30,6 +38,17 @@ wird **jedes** angesteckte Gerät überschrieben.
 
 Ein Gerät wird je Einstecken einmal bespielt. Wer es abzieht und wieder ansteckt, bekommt es
 erneut bespielt.
+
+Mehrere Geräte zugleich (etwa an einem USB-Hub) gehen auch: Sie werden gleichzeitig
+geschrieben, jedes mit eigenem Balken. Wer „fertig“ ist, kann abgezogen werden, auch wenn die
+anderen noch laufen.
+
+Solange Autoflash aktiv ist, öffnet der Desktop für eingesteckte Laufwerke kein Dateifenster
+(auch nicht für andere USB-Sticks). Dafür stellt es die Einstellung zum automatischen Öffnen um
+und beim Anhalten oder Beenden wieder zurück: unter Windows, Cinnamon, GNOME (auch Ubuntu und
+Budgie), MATE und Xfce. KDE Plasma öffnet von sich aus kein Fenster. Beim Dateimanager PCManFM
+(LXDE, LXQt, Raspberry Pi OS) geht es nicht von außen, dort schaltet man es in seinen
+Einstellungen unter „Datenträgerverwaltung“ ab.
 
 ## Zurücksetzen
 
@@ -90,11 +109,17 @@ python3 autoflash.py --einbetten               schreibt dist/autoflash.py: eine 
 
 ## Stand
 
-Der Ablauf ist mit nachgestellten Geräten und im Emulator
-[PBConPC](https://github.com/hcl1981/PBConPC) geprüft, der Abruf von GitHub gegen die echten
-Repos. Unter Windows ist es noch nicht gelaufen.
+Unter Linux (Cinnamon) mit echten PBC+ im Einsatz, auch mit drei Geräten zugleich. Unter
+Windows wird bei jedem Bau geprüft, dass das Programm startet und seine Einstellungen
+zurückstellt; mit einem echten Gerät ist es dort noch nicht gelaufen.
+
+Tests: `python3 tests/test_ablauf.py` (nachgestellte Geräte, nur Linux),
+`python3 tests/test_dateifenster.py`, `python tests/test_windows.py` (nur Windows). Keiner davon
+rührt angesteckte Geräte an. Die `.exe` baut GitHub (`.github/workflows/bau.yml`), ein Tag `v…`
+veröffentlicht sie als Release.
 
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Die Firmwares haben ihre eigenen Lizenzen, sie stehen in den
-jeweiligen Repos.
+MIT, siehe [LICENSE](LICENSE). Die Firmwares, auch die in den Release-Dateien enthaltenen, haben
+ihre eigenen Lizenzen; sie stehen samt Quelltext in den jeweiligen Repos. Jump 'n Bump in der
+Werks-Firmware steht unter der GPL v2 oder später.
