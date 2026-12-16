@@ -24,7 +24,12 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install pyserial pyinstaller pillow
-      - run: python tests/test_windows.py
+      - name: Windows-Test
+        shell: bash
+        run: |
+          set -o pipefail
+          python tests/test_windows.py | tee test.txt
+          grep -q "ALLES OK" test.txt
       - name: Firmwares einbetten
         run: python autoflash.py --einbetten
         env:

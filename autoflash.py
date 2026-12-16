@@ -960,7 +960,7 @@ def fenster(key='werk', online=True, immer=False, datei=None):
         uf2 = fw.get(k[0])
         m = (fassung(uf2) or '').split(':') if uf2 else []
         meta.config(text='%s%s  ·  %.1f MB' % ('Fassung %s  ·  ' % m[1] if len(m) > 1 else '', uf2[0], len(uf2[1]) / 1e6)
-                    if uf2 else 'wird beim Aktivieren von GitHub geholt')
+                    if uf2 else 'wird beim Aktivieren von GitHub geholt' if online else 'ohne Netz: die zuletzt geladene')
         if aktiv.is_set():
             aus('andere Firmware gewählt')
 

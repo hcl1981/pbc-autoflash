@@ -1,6 +1,8 @@
 """Prüft unter echtem Windows, was ohne PBC+ geht. Es wird nichts aktiviert."""
 import os, sys, tempfile, tkinter as tk, winreg
 
+sys.stdout.reconfigure(line_buffering=True)                 # os._exit am Ende leert keinen Puffer
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import autoflash as A
 
