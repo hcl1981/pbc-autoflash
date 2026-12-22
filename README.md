@@ -34,7 +34,8 @@ wird **jedes** angesteckte Gerät überschrieben.
 | neu und leer, oder mit gehaltenem BOOTSEL eingesteckt | wird sofort bespielt und startet neu |
 | MicroPython läuft | Programm wird angehalten, das Gerät in den Bootmodus geschickt und bespielt |
 | ein Arduino-Sketch läuft | wird über das 1200-Baud-Signal in den Bootmodus geschickt und bespielt |
-| eine C-Firmware läuft (PBCemu, SPARKADE, Spiele) | dort ist USB aus: BOOTSEL beim Einstecken halten |
+| SPARKADE, Rushtown, Super Transball 2, Noiz2sa oder Spout läuft | meldet sich am USB: wird wie ein Arduino-Sketch umgeschaltet |
+| eine andere C-Firmware läuft (PBCemu, Emulatoren, übrige Spiele) | dort ist USB aus: BOOTSEL beim Einstecken halten |
 
 Ein Gerät wird je Einstecken einmal bespielt. Wer es abzieht und wieder ansteckt, bekommt es
 erneut bespielt.
@@ -67,7 +68,7 @@ gelöscht ist, wird neu bespielt. `--immer` bespielt jedes Gerät.
 | MicroPython pur | nur MicroPython; ein vorhandenes Dateisystem bleibt stehen |
 | PBC-08 | PICO-8-Player |
 | PBCemu | alle Emulatoren mit Gerätewahl und Spieleliste |
-| SPARKADE | 16 Arcade-Spiele |
+| SPARKADE | 19 Arcade-Spiele |
 | Jump 'n Bump, i2collection | Spiele für zwei gekoppelte Geräte |
 | Rushtown, Micropolis, Tyrian, Super Transball 2, Noiz2sa, Spout | einzelne Spiele |
 | Flash-Nuke | löscht den **ganzen** Speicher des Geräts |

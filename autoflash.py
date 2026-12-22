@@ -30,7 +30,9 @@ Solange das Werkzeug aktiv ist:
 * Ein Gerät, auf dem ein Arduino-Sketch läuft, wird ebenfalls umgeschaltet (Port kurz mit
   1200 Baud öffnen) und bespielt. Das trifft JEDES Board mit der USB-Kennung von
   Raspberry Pi, nicht nur den PBC+.
-* C-Firmwares (PBCemu, SPARKADE, die Emulatoren, die Spiele) haben kein USB: dort hilft nur
+* SPARKADE, Rushtown, Super Transball 2, Noiz2sa und Spout melden sich am USB und werden
+  wie ein Arduino-Sketch umgeschaltet.
+* Die übrigen C-Firmwares (PBCemu, die Emulatoren, die anderen Spiele) haben kein USB: dort hilft nur
   der BOOTSEL-Knopf.
 
 Werks- und Schul-Firmware setzen Geräte auch zurück: Ein PBC+ mit MicroPython bleibt nur
@@ -82,22 +84,22 @@ KATALOG = [
     ('pbcemu', 'PBCemu (alle Emulatoren)', 'Alle Emulatoren mit Gerätewahl und Spieleliste '
      '(Atari, ZX Spectrum, C64, NES, Master System, Mega Drive, Game Boy Color und mehr).' + _ROMS,
      ('datei', _PLUS, 'dist/pbcemu.uf2')),
-    ('sparkade', 'SPARKADE (16 Arcade-Spiele)', 'Die 16 Arcade-Spiele von sparkade.de als eine Firmware.' + _KEIN_USB,
+    ('sparkade', 'SPARKADE (19 Arcade-Spiele)', '19 Arcade-Spiele von sparkade.de als eine Firmware.',
      ('datei', 'hcl1981/pbc-sparkade', 'dist/sparkade.uf2')),
     ('jumpnbump', "Jump 'n Bump (Hasenduell für 2 Geräte)", 'Zwei Hasen springen sich gegenseitig auf den Kopf. Braucht zwei PBC+ und ein USB-C-Kabel dazwischen.' + _KEIN_USB,
      ('datei', _PLUS, 'dist/jumpnbump.uf2')),
     ('i2collection', 'i2collection (Zweispieler-Sammlung)', 'Zweispieler-Spiele über USB-C: Tron, Pong, Duell, '
      'Artillerie, Bomber, Schach, Vier gewinnt, Käsekästchen.' + _KEIN_USB, ('datei', _PLUS, 'dist/i2collection.uf2')),
-    ('rushtown', 'Rushtown (Stadt-Actionspiel)', 'Eine Inselstadt von oben, zu Fuß oder im Auto, mit Verkehr, Aufträgen und Polizei.'
-     + _KEIN_USB, ('datei', _PLUS, 'dist/rushtown.uf2')),
+    ('rushtown', 'Rushtown (Stadt-Actionspiel)', 'Eine Inselstadt von oben, zu Fuß oder im Auto, mit Verkehr, Aufträgen und Polizei.',
+     ('datei', _PLUS, 'dist/rushtown.uf2')),
     ('micropolis', 'Micropolis (Stadtsimulation)', 'Stadtsimulation, der quelloffene Kern von SimCity 1.' + _KEIN_USB,
      ('datei', _PLUS, 'dist/micropolis.uf2')),
     ('tyrian', 'Tyrian (Weltraum-Shooter)', 'OpenTyrian mit Spieldaten in einer Datei (19 MB, das Schreiben dauert).' + _KEIN_USB,
      ('datei', _PLUS, 'dist/tyrian-komplett.uf2')),
-    ('stransball2', 'Super Transball 2 (Geschicklichkeit)', 'Kugel mit dem Traktorstrahl greifen und aus dem Level fliegen.' + _KEIN_USB,
+    ('stransball2', 'Super Transball 2 (Geschicklichkeit)', 'Kugel mit dem Traktorstrahl greifen und aus dem Level fliegen.',
      ('datei', _PLUS, 'dist/stransball2.uf2')),
-    ('noiz2sa', 'Noiz2sa (Arcade-Shooter)', 'Abstraktes Ballerspiel von Kenta Cho: den Kugeln ausweichen, Sterne sammeln, Wertung steigern.' + _KEIN_USB, ('datei', _PLUS, 'dist/noiz2sa.uf2')),
-    ('spout', 'Spout (Höhlenflug)', 'Höhlenflug: Der Sandstrahl treibt an und zerstört den Fels.' + _KEIN_USB,
+    ('noiz2sa', 'Noiz2sa (Arcade-Shooter)', 'Abstraktes Ballerspiel von Kenta Cho: den Kugeln ausweichen, Sterne sammeln, Wertung steigern.', ('datei', _PLUS, 'dist/noiz2sa.uf2')),
+    ('spout', 'Spout (Höhlenflug)', 'Höhlenflug: Der Sandstrahl treibt an und zerstört den Fels.',
      ('datei', _PLUS, 'dist/spout.uf2')),
     ('nuke', 'Flash-Nuke (alles löschen)', 'ACHTUNG: Löscht den GANZEN Speicher des Geräts: Firmware, Dateien, ROMs, '
      'Spielstände. Danach ist der PBC+ leer und startet nichts mehr, bis eine Firmware aufgespielt wird. Gedacht, um '
