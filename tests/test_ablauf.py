@@ -23,7 +23,7 @@ def uf2(name, inhalt):
 
 WERK = uf2('werks-firmware_1_1.uf2', b'MicroPython ' + MARKE.encode() + b'\n')
 PUR = uf2('micropython-PBC_PLUS.uf2', b'MicroPython')
-SPIEL = uf2('sparkade.uf2', b'C-Firmware')
+SPIEL = uf2('pico-playground.uf2', b'C-Firmware')
 
 welt = {'lw': [], 'ports': {}}
 geschrieben, nach, dauer = [], {}, [0]

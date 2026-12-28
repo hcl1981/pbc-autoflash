@@ -17,7 +17,7 @@ unten Flash-Nuke, das den ganzen Speicher des Geräts löscht.
 
 Woher sie kommen: Eine Firmware wird erst geholt, wenn sie gebraucht wird (beim Aktivieren),
 und zwar die neueste Fassung von GitHub: Werks- und Schul-Firmware aus den Releases von
-hcl1981/pbc-python-games, die anderen aus den dist-Ordnern von pbc-plus, pbc-sparkade und
+hcl1981/pbc-python-games, die anderen aus den dist-Ordnern von pbc-plus, pbc-pico-playground und
 pbc-08. Geladenes bleibt im Benutzerordner. Ohne Netz (oder mit --offline) wird die zuletzt
 geladene Fassung genommen, sonst eine eingebaute, sonst eine Datei aus der Nähe des Repos.
 
@@ -30,7 +30,7 @@ Solange das Werkzeug aktiv ist:
 * Ein Gerät, auf dem ein Arduino-Sketch läuft, wird ebenfalls umgeschaltet (Port kurz mit
   1200 Baud öffnen) und bespielt. Das trifft JEDES Board mit der USB-Kennung von
   Raspberry Pi, nicht nur den PBC+.
-* SPARKADE, Rushtown, Super Transball 2, Noiz2sa und Spout melden sich am USB und werden
+* Pico Playground, Rushtown, Super Transball 2, Noiz2sa und Spout melden sich am USB und werden
   wie ein Arduino-Sketch umgeschaltet.
 * Die übrigen C-Firmwares (PBCemu, die Emulatoren, die anderen Spiele) haben kein USB: dort hilft nur
   der BOOTSEL-Knopf.
@@ -65,7 +65,7 @@ WARTEN_AUF_LAUFWERK = 20        # s zwischen Umschalten und Erscheinen des Laufw
 API = 'https://api.github.com/repos/'
 ARTEN = {'werk': ('Werks-Firmware', 'werks-firmware', 'WERK'),      # art: (Titel, Dateianfang, Marke)
          'schul': ('Schul-Firmware', 'schul-firmware', 'SCHUL')}
-LOKAL = {'hcl1981/pbc-plus': 'pbc-plus', 'hcl1981/pbc-sparkade': 'sparkade', 'hcl1981/pbc-08': 'pico8'}
+LOKAL = {'hcl1981/pbc-plus': 'pbc-plus', 'hcl1981/pbc-pico-playground': 'pico-playground', 'hcl1981/pbc-08': 'pico8'}
 _PLUS, _ROMS = 'hcl1981/pbc-plus', ' Braucht ROMs: beim Einschalten A oder B halten, dann ist das Gerät ein USB-Laufwerk.'
 _KEIN_USB = ' Hat kein USB: Zum nächsten Bespielen BOOTSEL beim Einstecken halten.'
 # Reihenfolge wie in der Auswahl: (Schlüssel, Titel, Hinweis, Quelle).
@@ -84,8 +84,8 @@ KATALOG = [
     ('pbcemu', 'PBCemu (alle Emulatoren)', 'Alle Emulatoren mit Gerätewahl und Spieleliste '
      '(Atari, ZX Spectrum, C64, NES, Master System, Mega Drive, Game Boy Color und mehr).' + _ROMS,
      ('datei', _PLUS, 'dist/pbcemu.uf2')),
-    ('sparkade', 'SPARKADE (19 Arcade-Spiele)', '19 Arcade-Spiele von sparkade.de als eine Firmware.',
-     ('datei', 'hcl1981/pbc-sparkade', 'dist/sparkade.uf2')),
+    ('playground', 'Pico Playground (20 Arcade-Spiele)', '20 Arcade-Spiele als eine Firmware, jedes in seiner eigenen Welt.',
+     ('datei', 'hcl1981/pbc-pico-playground', 'dist/pico-playground.uf2')),
     ('jumpnbump', "Jump 'n Bump (Hasenduell für 2 Geräte)", 'Zwei Hasen springen sich gegenseitig auf den Kopf. Braucht zwei PBC+ und ein USB-C-Kabel dazwischen.' + _KEIN_USB,
      ('datei', _PLUS, 'dist/jumpnbump.uf2')),
     ('i2collection', 'i2collection (Zweispieler-Sammlung)', 'Zweispieler-Spiele über USB-C: Tron, Pong, Duell, '
