@@ -7,4 +7,4 @@ Setzt jeden PicoBoy Color Plus, der angesteckt wird, auf eine gewählte Firmware
 
 Unter Linux mit echten PBC+ im Einsatz. Unter Windows startet das Programm, mit einem echten Gerät ist es dort noch nicht geprüft.
 
-**Neu in 1.2:** Pico Playground (20 Arcade-Spiele, jedes in seiner eigenen Welt) steht in der Auswahl und ersetzt SPARKADE, das nicht mehr gepflegt wird. Auch Pico Playground meldet sich am USB und wird ohne BOOTSEL-Taste überschrieben.
+**Neu in 1.3:** Pico Playground bringt jetzt neben den 20 Arcade-Spielen 14 Duelle für zwei Geräte mit, die mit einem USB-C-Kabel verbunden werden. Ohne BOOTSEL-Taste lässt es sich überschreiben, solange sein Startbild steht; danach gehören die USB-Leitungen der Partnersuche, dann BOOTSEL halten und neu anstecken.

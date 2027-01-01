@@ -68,7 +68,7 @@ gelöscht ist, wird neu bespielt. `--immer` bespielt jedes Gerät.
 | MicroPython pur | nur MicroPython; ein vorhandenes Dateisystem bleibt stehen |
 | PBC-08 | PICO-8-Player |
 | PBCemu | alle Emulatoren mit Gerätewahl und Spieleliste |
-| Pico Playground | 20 Arcade-Spiele, jedes in seiner eigenen Welt |
+| Pico Playground | 20 Arcade-Spiele, jedes in seiner eigenen Welt, und 14 Duelle für zwei Geräte am USB-C-Kabel |
 | Jump 'n Bump, i2collection | Spiele für zwei gekoppelte Geräte |
 | Rushtown, Micropolis, Tyrian, Super Transball 2, Noiz2sa, Spout | einzelne Spiele |
 | Flash-Nuke | löscht den **ganzen** Speicher des Geräts |

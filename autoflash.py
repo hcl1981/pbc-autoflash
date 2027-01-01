@@ -31,7 +31,7 @@ Solange das Werkzeug aktiv ist:
   1200 Baud öffnen) und bespielt. Das trifft JEDES Board mit der USB-Kennung von
   Raspberry Pi, nicht nur den PBC+.
 * Pico Playground, Rushtown, Super Transball 2, Noiz2sa und Spout melden sich am USB und werden
-  wie ein Arduino-Sketch umgeschaltet.
+  wie ein Arduino-Sketch umgeschaltet (Pico Playground nur, solange sein Startbild steht).
 * Die übrigen C-Firmwares (PBCemu, die Emulatoren, die anderen Spiele) haben kein USB: dort hilft nur
   der BOOTSEL-Knopf.
 
@@ -84,7 +84,7 @@ KATALOG = [
     ('pbcemu', 'PBCemu (alle Emulatoren)', 'Alle Emulatoren mit Gerätewahl und Spieleliste '
      '(Atari, ZX Spectrum, C64, NES, Master System, Mega Drive, Game Boy Color und mehr).' + _ROMS,
      ('datei', _PLUS, 'dist/pbcemu.uf2')),
-    ('playground', 'Pico Playground (20 Arcade-Spiele)', '20 Arcade-Spiele als eine Firmware, jedes in seiner eigenen Welt.',
+    ('playground', 'Pico Playground (20 Spiele + 14 Duelle zu zweit)', '20 Arcade-Spiele und 14 Duelle für zwei Geräte am USB-C-Kabel.',
      ('datei', 'hcl1981/pbc-pico-playground', 'dist/pico-playground.uf2')),
     ('jumpnbump', "Jump 'n Bump (Hasenduell für 2 Geräte)", 'Zwei Hasen springen sich gegenseitig auf den Kopf. Braucht zwei PBC+ und ein USB-C-Kabel dazwischen.' + _KEIN_USB,
      ('datei', _PLUS, 'dist/jumpnbump.uf2')),
